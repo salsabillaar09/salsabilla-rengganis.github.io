@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salsabilla Annisa Rengganis | Operations and analytics</title>
+<meta name="description" content="Optimization and analytics projects on real business problems, by Salsabilla Annisa Rengganis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* COLOURS: change these six values to restyle the whole site */
+:root{--paper:#fbfdfd;--ink:#12302f;--soft:#48625f;--water:#d3e4e6;--deep:#b3d0d4;--route:#96195a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 "Familjen Grotesk",system-ui,sans-serif}
+a{color:var(--route);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.wrap{max-width:74rem;margin:auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+
+.top{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;padding-block:1.25rem}
+.top nav{display:flex;gap:1.5rem}
+.top a{color:inherit;text-decoration:none}
+.top a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(42rem,88vh);background:var(--water)}
+.intro{align-self:center;padding:3rem clamp(1.25rem,4vw,3rem);padding-left:max(clamp(1.25rem,4vw,3rem),calc((100vw - 74rem)/2 + 3rem))}
+.intro h1{font-size:clamp(2.4rem,4.6vw,4.1rem)}
+.intro p{margin-top:1.4rem;max-width:32rem;font-size:1.25rem}
+.chart{display:flex;flex-direction:column;border-left:1px solid var(--ink)}
+.chart svg{flex:1;width:100%;min-height:22rem;display:block;cursor:crosshair;touch-action:manipulation}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.25rem;background:var(--paper);border-block:1px solid var(--ink)}
+button{font:inherit;font-size:1rem;padding:.5rem .95rem;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button:hover{background:var(--water)}
+button.main{background:var(--route);border-color:var(--route);color:#fff}
+button.main:hover{background:#74104a}
+button:disabled{opacity:.5;cursor:default}
+#result{flex:1 1 100%;font-size:1rem;color:var(--soft);min-height:1.55em}
+
+section{padding-block:clamp(4rem,8vw,6.5rem) 0}
+h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1rem 4rem;padding-block:2.25rem;border-top:1px solid var(--ink)}
+.project:first-of-type{margin-top:2rem}
+.project h3{font-size:clamp(1.4rem,2.2vw,1.8rem)}
+.project .status{margin-top:.7rem;color:var(--soft);font-style:italic}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1rem}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem 4rem}
+.about p+p{margin-top:1.1rem}
+dl{margin:2rem 0 0}
+dl div{padding-block:.8rem;border-top:1px solid var(--deep)}
+dt{font-weight:600}dd{margin:0;color:var(--soft)}
+footer{margin-top:clamp(4rem,8vw,6.5rem);background:var(--ink);color:#fff;padding-block:3.5rem}
+footer h2{max-width:36rem}
+footer .links{font-size:1.2rem;margin-top:1.4rem}
+footer a{color:#fff}
+footer :focus-visible{outline-color:#fff}
+@media(max-width:52rem){
+ .hero,.project,.about{grid-template-columns:minmax(0,1fr)}
+ .intro{padding-left:clamp(1.25rem,4vw,3rem)}
+ .chart{border-left:0;border-top:1px solid var(--ink)}
+ .chart svg{flex:none;height:22rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a href="#top">Salsabilla Annisa Rengganis</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="intro">
+    <!-- EDIT: your headline and introduction -->
+    <h1>I'm Salsa. I turn messy business questions into models people can use.</h1>
+    <p>I work in business intelligence for e-commerce fulfillment in Jakarta. Here I build optimization and analytics projects about routes, capacity and profitability.</p>
+  </div>
+  <div class="chart">
+    <svg id="map" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of stops joined by a delivery route">
+      <g fill="none" stroke="#8fb5ba" stroke-width="1.2">
+        <path d="M-150 400C40 330 90 470 240 400S450 250 760 330"/>
+        <path d="M-150 340C40 270 110 400 250 330S450 180 760 255"/>
+        <path d="M-150 270C30 210 120 320 260 250S450 110 760 175"/>
+        <path d="M-150 190C30 140 130 230 270 165S460 40 760 90"/>
+        <path d="M-150 465C40 400 90 530 250 470S470 330 760 410"/>
+      </g>
+      <polygon id="line" fill="none" stroke="#96195a" stroke-width="3" stroke-linejoin="round"/>
+      <g id="dots"></g>
+    </svg>
+    <div class="controls">
+      <button class="main" id="solve">Shorten the route</button>
+      <button id="add">Add a stop</button>
+      <button id="reset">Start over</button>
+      <p id="result" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<section id="projects" class="wrap">
+  <h2>Projects</h2>
+
+  <!-- ===== PROJECT: copy from here ... ===== -->
+  <article class="project">
+    <div>
+      <h3>Why can one airline open a route when another can't?</h3>
+      <p class="status">In progress</p>
+    </div>
+    <div>
+      <p>A business case on route economics: what makes a route profitable, and why some get cut.</p>
+      <div class="links">
+        <!-- When each one is ready, put the real address in and delete the arrows around the line.
+        <a href="https://github.com/YOUR-USERNAME/airline-route-economics">Code on GitHub</a>
+        <a href="https://www.linkedin.com/YOUR-ARTICLE">Read the article</a>
+        -->
+      </div>
+    </div>
+  </article>
+  <!-- ===== ... to here, and paste below to add another project ===== -->
+
+  <article class="project">
+    <div>
+      <h3>Landfall, a geography guessing game</h3>
+      <p class="status">In progress</p>
+    </div>
+    <div>
+      <p>A browser game for learning country borders, ports and land size.</p>
+      <div class="links">
+        <!--
+        <a href="https://YOUR-GAME-ADDRESS">Play the game</a>
+        -->
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="about" class="wrap about">
+  <h2>From ships to supply chains</h2>
+  <div>
+    <!-- EDIT: about you -->
+    <p>I started in marine engineering, then moved into operations management and business intelligence. I taught myself SQL and analytics along the way.</p>
+    <p>I'm now building my optimization work in Python, one real business case at a time.</p>
+    <dl>
+      <div><dt>Master's in Operations Management</dt><dd>Korea University Business School, Summa Cum Laude</dd></div>
+      <div><dt>Bachelor's in Marine Engineering</dt><dd>Institut Teknologi Sepuluh Nopember (ITS)</dd></div>
+      <div><dt>Outstanding Research Award, 2022</dt><dd>Korea Logistics Society, for research applying text analysis to green innovation and firm value</dd></div>
+      <div><dt>Tools</dt><dd>SQL (BigQuery), Excel, Looker Studio, Python</dd></div>
+      <div><dt>Languages</dt><dd>Bahasa Indonesia, English, Korean (TOPIK Level 5)</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Have a routing, capacity or profitability question? Send it over.</h2>
+    <div class="links">
+      <!-- EDIT: replace YOUR-LINKEDIN -->
+      <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>
+      <!-- This link finds your username by itself once the site is on github.io -->
+      <a id="github" href="https://github.com">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// GitHub link: takes the username from the site address (username.github.io)
+const host = location.hostname;
+if (host.endsWith(".github.io")) document.getElementById("github").href = "https://github.com/" + host.split(".")[0];
+
+// Route demo. Stops are visited in the order they were added.
+// "Shorten the route" uses 2-opt: reverse a section of the route whenever
+// that makes the total distance shorter, and stop when no reversal helps.
+// The result is a good route, not always the shortest possible one.
+const START = [[95,120],[470,390],[180,410],[500,130],[300,75],[90,280],[400,250],[300,450],[240,230]];
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const MAX = 25;
+let stops, busy = false;
+
+const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const total = r => r.reduce((sum, p, i) => sum + gap(p, r[(i + 1) % r.length]), 0);
+
+function draw() {
+  $("line").setAttribute("points", stops.map(p => p.join(",")).join(" "));
+  $("dots").innerHTML = stops.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fbfdfd" stroke="#12302f" stroke-width="3"/>`).join("");
+}
+function improve() {
+  const now = total(stops);
+  for (let i = 0; i < stops.length - 1; i++)
+    for (let j = i + 1; j < stops.length; j++) {
+      const next = [...stops.slice(0, i), ...stops.slice(i, j + 1).reverse(), ...stops.slice(j + 1)];
+      if (total(next) < now - 0.01) { stops = next; return true; }
+    }
+  return false;
+}
+function add(p) {
+  if (busy) return;
+  if (stops.length >= MAX) { $("result").textContent = "That's the limit of " + MAX + " stops. Shorten the route or start over."; return; }
+  stops.push(p); draw();
+  $("result").textContent = stops.length + " stops, visited in the order they were added.";
+}
+function reset() {
+  stops = START.map(p => [...p]); draw();
+  $("result").textContent = "This route crosses itself. Click the map to add stops, then shorten it.";
+}
+async function solve() {
+  const before = total(stops);
+  busy = true; ["solve","add","reset"].forEach(b => $(b).disabled = true);
+  while (improve()) { draw(); if (!calm.matches) await new Promise(r => setTimeout(r, 260)); }
+  draw(); busy = false; ["solve","add","reset"].forEach(b => $(b).disabled = false);
+  const saved = Math.round((1 - total(stops) / before) * 100);
+  $("result").textContent = saved > 0 ? "Same stops, " + saved + "% less distance." : "No swap makes this route shorter.";
+}
+$("map").addEventListener("click", e => {
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($("map").getScreenCTM().inverse());
+  add([Math.round(p.x), Math.round(p.y)]);
+});
+$("add").onclick = () => add([80 + Math.random() * 440, 60 + Math.random() * 400].map(Math.round));
+$("reset").onclick = reset;
+$("solve").onclick = solve;
+reset();
+</script>
+</body>
+</html>
